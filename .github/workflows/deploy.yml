@@ -1,0 +1,49 @@
+name: Deploy su S3 e CloudFront
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Credenziali AWS con OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-central-1
+
+      - name: Asset con hash, cache di un anno
+        run: >
+          aws s3 sync dist/ s3://${{ vars.S3_BUCKET }}
+          --exclude index.html --delete
+          --cache-control "public, max-age=31536000, immutable"
+
+      - name: index.html senza cache
+        run: >
+          aws s3 cp dist/index.html s3://${{ vars.S3_BUCKET }}/index.html
+          --cache-control "no-cache"
+
+      - name: Invalidazione di /index.html
+        run: >
+          aws cloudfront create-invalidation
+          --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+          --paths /index.html

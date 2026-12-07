@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #1d2433;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #232f3e;
+  color: #fff;
+}
+
+.versione {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #ff9900;
+  color: #232f3e;
+  font-weight: 700;
+}
+
+ul {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  background: #fff;
+}

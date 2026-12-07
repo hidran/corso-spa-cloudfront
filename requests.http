@@ -1,0 +1,5 @@
+### Pagina principale: index.html
+GET https://corso.apprendr.com/
+
+### Bundle JavaScript con hash nel nome
+GET https://corso.apprendr.com/assets/index-z3Nu89BO.js
